@@ -1,0 +1,14 @@
+{
+  "name": "sprouts-next-dollar",
+  "description": "Claude skills for growth marketing teams by Sprouts Ventures (sprouts.fyi).",
+  "owner": { "name": "Sprouts Ventures", "url": "https://sprouts.fyi" },
+  "plugins": [
+    {
+      "name": "next-dollar",
+      "source": "./",
+      "description": "Where your next marketing dollar should go: ranked channels, campaigns, ad sets, ads and placements by incremental profit.",
+      "category": "marketing",
+      "tags": ["budget-allocation", "marketing-mix-modeling", "incrementality", "paid-media", "small-business"]
+    }
+  ]
+}

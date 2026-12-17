@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "next-dollar": {
+      "command": "uv",
+      "args": ["run", "--quiet", "--project", "${CLAUDE_PLUGIN_ROOT}/engine", "nextdollar-engine"],
+      "env": {}
+    }
+  }
+}
