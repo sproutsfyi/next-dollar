@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-18)
+- The engine always runs on uv's own managed Python (`--python-preference only-managed`). On Apple-chip Macs with an
+  Intel Python on the PATH, uv could pick that Python and install Intel-only numpy, so the first start failed.
+
 ## 1.1.0 (2026-12-18)
 - Ready for Anthropic's plugin directory: dependencies pinned with a committed `uv.lock` and `uv run --frozen`;
   listing icon, privacy, terms, support and documentation links, and declared network host in `plugin.json`.
