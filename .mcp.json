@@ -2,7 +2,16 @@
   "mcpServers": {
     "next-dollar": {
       "command": "uv",
-      "args": ["run", "--frozen", "--quiet", "--project", "${CLAUDE_PLUGIN_ROOT}/engine", "nextdollar-engine"],
+      "args": [
+        "run",
+        "--frozen",
+        "--quiet",
+        "--python-preference",
+        "only-managed",
+        "--project",
+        "${CLAUDE_PLUGIN_ROOT}/engine",
+        "nextdollar-engine"
+      ],
       "env": {
         "NEXT_DOLLAR_API_KEY": "${user_config.sprouts_api_key}"
       }
