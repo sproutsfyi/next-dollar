@@ -25,6 +25,7 @@ try:  # MCP Python SDK 2.x
 except ImportError:  # 1.x
     from mcp.server.fastmcp import FastMCP as _Server  # type: ignore
     from mcp.server.fastmcp.exceptions import ToolError  # type: ignore
+from mcp.types import ToolAnnotations
 
 from . import __version__, aggregate, client, config, exports, mapping, mmm, report
 from .errors import NextDollarError
@@ -151,7 +152,7 @@ def _analyze(paths, profile_in: dict, mode: str, tests: list[dict]) -> str:
     return text + f"\n\nSaved to {out_dir / f'next-dollar-{stamp}.md'}"
 
 
-@mcp.tool()
+@mcp.tool(title="Inspect ad and sales exports", annotations=ToolAnnotations(title="Inspect ad and sales exports", read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False))
 async def next_dollar_inspect(paths: Paths) -> dict:
     """Read the user's exports ON THIS COMPUTER and report what each file is (Meta, Google Ads, TikTok, GA4, Shopify,
     Stripe or a generic sheet), the date range, what is missing for a full answer, and values suggested from the data
@@ -159,7 +160,7 @@ async def next_dollar_inspect(paths: Paths) -> dict:
     return await _run(_inspect, paths)
 
 
-@mcp.tool()
+@mcp.tool(title="Where the next marketing dollar should go", annotations=ToolAnnotations(title="Where the next marketing dollar should go", read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=True))
 async def next_dollar_analyze(
     paths: Paths,
     gross_margin: Annotated[Optional[float], Field(gt=0, lt=1, description="Gross margin as a share, e.g. 0.45")] = None,
@@ -204,7 +205,7 @@ def _add_table(name: str, rows: list[dict]) -> dict:
                     "far better answers than a single total."}
 
 
-@mcp.tool()
+@mcp.tool(title="Save typed or screenshot numbers as a table", annotations=ToolAnnotations(title="Save typed or screenshot numbers as a table", read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=False))
 async def next_dollar_add_table(
     name: Annotated[str, Field(pattern=r"^[a-z0-9_-]{1,40}$")],
     rows: Annotated[list[dict[str, str | float | int]], Field(min_length=1, max_length=5000)],
@@ -215,7 +216,7 @@ async def next_dollar_add_table(
     return await _run(_add_table, name, rows)
 
 
-@mcp.tool()
+@mcp.tool(title="How to export a report from a platform", annotations=ToolAnnotations(title="How to export a report from a platform", read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False))
 async def next_dollar_export_help(
     platform: Literal["meta", "google_ads", "tiktok", "ga4", "shopify", "stripe", "any"],
 ) -> str:
@@ -223,14 +224,14 @@ async def next_dollar_export_help(
     return exports.RECIPES[platform]
 
 
-@mcp.tool()
+@mcp.tool(title="Save the Sprouts API key", annotations=ToolAnnotations(title="Save the Sprouts API key", read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=False))
 async def next_dollar_save_key(key: Annotated[str, Field(max_length=200)]) -> str:
     """Save the user's free Sprouts API key (from sprouts.fyi/auth/github) in a private file on this computer."""
     p = await _run(config.save_key, key)
     return f"Saved to {p} (readable only by you)."
 
 
-@mcp.tool()
+@mcp.tool(title="Check Next Dollar setup", annotations=ToolAnnotations(title="Check Next Dollar setup", read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False))
 async def next_dollar_doctor() -> dict:
     """What is set up on this computer (API key, Pro modeling libraries) and how to fix what is missing."""
     def check():

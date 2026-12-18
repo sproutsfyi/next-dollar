@@ -41,7 +41,7 @@ def _eid(salt: bytes, *parts: str) -> str:
 
 
 def _week(d: pd.Series) -> pd.Series:
-    return (d - pd.to_timedelta(d.dt.weekday, unit="D")).dt.normalize()
+    return (d - pd.to_timedelta(d.dt.day_of_week, unit="D")).dt.normalize()
 
 
 def _tactic(channel: str, names: str, ctype: str, brand_terms: list[str]) -> str:

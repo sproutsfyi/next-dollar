@@ -83,23 +83,23 @@ def main() -> None:
             order_no += 1
 
     with open(OUT / "meta-ads-manager-ads-daily.csv", "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["Day", "Campaign name", "Ad set name", "Ad name", "Amount spent (USD)", "Impressions", "Reach",
                     "Link clicks", "Results", "Purchases conversion value"])
         w.writerows(meta_rows)
     with open(OUT / "meta-ads-manager-placements-daily.csv", "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["Day", "Campaign name", "Ad set name", "Platform", "Placement", "Amount spent (USD)",
                     "Impressions", "Link clicks", "Results"])
         w.writerows(place_rows)
     with open(OUT / "google-ads-ad-groups-daily.csv", "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["Ad group report"])
         w.writerow([f"{START.isoformat()} - {(START + timedelta(days=DAYS - 1)).isoformat()}"])
         w.writerow(["Day", "Campaign", "Ad group", "Campaign type", "Cost", "Impr.", "Clicks", "Conversions", "Conv. value"])
         w.writerows(g_rows)
     with open(OUT / "shopify-orders.csv", "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["Name", "Email", "Financial Status", "Created at", "Subtotal", "Total"])
         w.writerows(orders)
 

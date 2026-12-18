@@ -1,7 +1,7 @@
 # Next Dollar
 
-> Free Claude skill by Sprouts that tells small businesses where their next marketing dollar should go. Reads ad and sales exports on the user's computer and ranks channels, campaigns, ad sets, ads and placements by incremental CPA, chance of profit, ROAS, LTV and contribution margin. Starter works at any budget; Pro adds a Bayesian marketing mix model when the data qualifies.
+> Free Claude plugin by Sprouts that tells small businesses where their next marketing dollar should go. Reads ad and sales exports on the user's computer and ranks channels, campaigns, ad sets, ads and placements by incremental CPA, chance of profit, ROAS, LTV and contribution margin. Starter works at any budget; Pro adds a Bayesian marketing mix model when the data qualifies.
 
 - Guide: https://sprouts.fyi/next-dollar
-- Install: /plugin marketplace add sproutsfyi/next-dollar, then /plugin install next-dollar@sprouts
+- Install: /plugin marketplace add sproutsfyi/next-dollar, then /plugin install next-dollar@sprouts-next-dollar
 - Free API key: https://sprouts.fyi/auth/github

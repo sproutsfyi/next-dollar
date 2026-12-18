@@ -44,7 +44,7 @@ def run(payload: dict) -> dict:
         except ImportError:
             if not shutil.which("uv"):
                 raise NextDollarError("pro_missing", "Pro needs uv to install its modeling libraries (about 1 GB, once).")
-            cmd = ["uv", "run", "--quiet", "--project", str(engine_dir), "--extra", "pro",
+            cmd = ["uv", "run", "--frozen", "--quiet", "--project", str(engine_dir), "--extra", "pro",
                    "python", "-m", "nextdollar_engine.mmm", str(src), str(dst)]
         keep = {"PATH", "HOME", "USERPROFILE", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "LANG", "LOCALAPPDATA",
                 "APPDATA", "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy",

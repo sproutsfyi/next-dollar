@@ -1,11 +1,27 @@
 {
   "name": "next-dollar",
   "displayName": "Next Dollar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tells small businesses and growth marketers where their next marketing dollar should go. Reads Meta Ads, Google Ads, TikTok, GA4, Shopify and Stripe exports on your computer and ranks channels, campaigns, ad sets, ads and placements by incremental CPA, chance of profit, ROAS, LTV and contribution margin, with a Pro Bayesian model when your data qualifies.",
-  "author": { "name": "Sprouts Ventures", "url": "https://sprouts.fyi" },
+  "author": { "name": "Sprouts Ventures", "email": "policies@sprouts.fyi", "url": "https://sprouts.fyi" },
   "homepage": "https://sprouts.fyi/next-dollar",
   "repository": "https://github.com/sproutsfyi/next-dollar",
-  "license": "SEE LICENSE IN LICENSE",
-  "keywords": ["marketing budget allocation", "marketing mix model", "incrementality", "ROAS", "CAC", "LTV", "contribution margin", "Meta ads", "Google Ads", "small business", "claude skill", "mcp"]
+  "license": "LicenseRef-Proprietary",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://sprouts.fyi/next-dollar",
+  "supportUrl": "https://github.com/sproutsfyi/next-dollar/issues",
+  "privacyPolicyUrl": "https://sprouts.fyi/privacy",
+  "termsOfServiceUrl": "https://sprouts.fyi/terms",
+  "keywords": ["marketing budget allocation", "marketing mix model", "incrementality", "ROAS", "CAC", "LTV", "contribution margin", "Meta ads", "Google Ads", "small business"],
+  "network": { "hosts": ["sprouts.fyi"] },
+  "userConfig": {
+    "sprouts_api_key": {
+      "type": "string",
+      "title": "Sprouts API key",
+      "description": "Free key from https://sprouts.fyi/auth/github (starts with sk_live_). Leave empty to paste it in a chat later instead.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    }
+  }
 }

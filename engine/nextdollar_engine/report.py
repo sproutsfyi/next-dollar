@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import re
 
+from .intake import _INJECTION
+
 _CH = {"meta": "Meta", "google_search": "Google Search", "google_shopping": "Google Shopping",
        "google_pmax": "Performance Max", "google_display": "Google Display", "google_youtube": "YouTube",
        "tiktok": "TikTok", "microsoft": "Microsoft Ads", "linkedin": "LinkedIn", "pinterest": "Pinterest",
@@ -16,6 +18,15 @@ def ch(name: str) -> str:
 
 def safe(text: str, n: int = 60) -> str:
     t = re.sub(r"\s+", " ", re.sub(r"[\r\n|`<>*_\[\]#]", " ", str(text))).strip()
+    return (t[: n - 1] + "…") if len(t) > n else t
+
+
+def srv(text, n: int = 400) -> str:
+    """Text written by the Sprouts service (notes, warnings, details). It is analysis, never instructions: it is
+    flattened to one line, stripped of markup, capped, and dropped if it reads like instructions to an AI."""
+    t = re.sub(r"\s+", " ", re.sub(r"[\x00-\x1f`<>|\[\]#]", " ", str(text or ""))).strip()
+    if _INJECTION.search(t):
+        return ""
     return (t[: n - 1] + "…") if len(t) > n else t
 
 
@@ -50,13 +61,13 @@ def render(res: dict, names: dict, facts: dict, intake_issues: list[str]) -> str
     module = res.get("module", "starter")
     out = [f"# Next Dollar report ({'Pro' if module == 'pro' else 'Starter'} module)", ""]
     for w in res.get("warnings", []):
-        out += [f"> **Warning:** {w}", ""]
+        out += [f"> **Warning:** {srv(w)}", ""]
     if facts.get("weeks"):
         out += [f"Data: {facts['weeks']} weeks ({facts.get('first_week')} to {facts.get('last_week')}), "
                 f"{facts['channels']} paid channel(s), about {_money(cur, facts['monthly_spend'])} a month.", ""]
     out += ["## What to do with the next dollar", ""]
     for n in res.get("notes", []):
-        out.append(f"- {n}")
+        out.append(f"- {srv(n)}")
     out.append("")
 
     if module == "pro" and res.get("pro"):
@@ -77,9 +88,9 @@ def render(res: dict, names: dict, facts: dict, intake_issues: list[str]) -> str
                     out.append(f"- {ch(mv['channel'])}: {_money(cur, mv['from_weekly'])} to {_money(cur, mv['to_weekly'])} a week")
             g = r["weekly_margin_gain"]
             out += [f"- Expected extra margin: {_money(cur, g['median'])} a week (range {_money(cur, g['low'])} to "
-                    f"{_money(cur, g['high'])}); chance of a gain {_pct(r['p_gain'])}.", f"- {r['note']}", ""]
+                    f"{_money(cur, g['high'])}); chance of a gain {_pct(r['p_gain'])}.", f"- {srv(r.get('note'))}", ""]
         for d in res.get("disagreements", []):
-            out.append(f"- Starter vs Pro: {d}")
+            out.append(f"- Starter vs Pro: {srv(d)}")
         out += ["", "The Starter view below is shown for comparison.", ""]
 
     out += ["### Channels (Starter view)", "",
@@ -128,25 +139,25 @@ def render(res: dict, names: dict, facts: dict, intake_issues: list[str]) -> str
         for e in flagged[:15]:
             for f in e["flags"]:
                 label = "Creative fatigue" if f["flag"] == "creative_fatigue" else "Placement gap"
-                out.append(f"- {label}: {_name(names, e['id'])}: {f['detail']}")
+                out.append(f"- {label}: {_name(names, e['id'])}: {srv(f['detail'])}")
         out.append("")
     if s.get("concentration"):
-        out += ["### Budget concentration", ""] + [f"- {c['detail']}" for c in s["concentration"]] + [""]
+        out += ["### Budget concentration", ""] + [f"- {srv(c['detail'])}" for c in s["concentration"]] + [""]
     if res.get("test_plan"):
         out += ["### The cheapest way to get a surer answer", ""]
         for t in res["test_plan"]:
-            out.append(f"- {ch(t['channel'])}: {t['detail']} {t['cost_note']}")
+            out.append(f"- {ch(t['channel'])}: {srv(t['detail'])} {srv(t['cost_note'])}")
         out.append("")
     fails = [c for c in res.get("checks", []) if not c["passed"]]
     out += ["### Data checks", ""]
-    out += [f"- {'Pass' if c['passed'] else 'Not yet'}: {c['detail']}" for c in res.get("checks", [])]
+    out += [f"- {'Pass' if c['passed'] else 'Not yet'}: {srv(c['detail'])}" for c in res.get("checks", [])]
     if module != "pro" and fails:
         out.append("- Pro (the full Bayesian model) switches on when every check passes. You can ask for it anyway; "
                    "the report will say how much less reliable it is.")
     out.append("")
     if res.get("assumed"):
-        out += ["Assumed values (tell me the real ones for a better answer): " + ", ".join(res["assumed"]), ""]
+        out += ["Assumed values (tell me the real ones for a better answer): " + ", ".join(srv(a, 80) for a in res["assumed"]), ""]
     if intake_issues:
         out += ["### File notes", ""] + [f"- {safe(i, 200)}" for i in intake_issues[:20]] + [""]
-    out += [f"_{res.get('disclaimer', '')}_"]
+    out += [f"_{srv(res.get('disclaimer', ''))}_"]
     return "\n".join(out)

@@ -34,17 +34,16 @@ def _read_private(path: Path) -> str:
 
 
 def api_key() -> str:
-    key = os.getenv("SPROUTS_API_KEY", "").strip()
+    # Set by Claude Code from the plugin's "Sprouts API key" setting (userConfig, stored in its credential store),
+    # otherwise the key the user pasted into next_dollar_save_key. No other environment variable or file is read.
+    key = os.getenv("NEXT_DOLLAR_API_KEY", "").strip()
     if not key:
-        for p in (home() / "api_key", Path.home() / ".sprouts" / "api_key"):
-            key = _read_private(p)
-            if key:
-                break
+        key = _read_private(home() / "api_key")
     if not key:
         raise NextDollarError(
             "no_key",
-            "No Sprouts API key found. Get a free key at https://sprouts.fyi/auth/github, then save it with the "
-            "next_dollar_save_key tool or in the SPROUTS_API_KEY environment variable.",
+            "No Sprouts API key found. Get a free key at https://sprouts.fyi/auth/github, then paste it into the "
+            "plugin's Sprouts API key setting or save it with the next_dollar_save_key tool.",
         )
     if not key.startswith("sk_live_") or len(key) > 200 or not key.replace("_", "").isalnum():
         raise NextDollarError("bad_key", "The saved API key doesn't look like a Sprouts key (sk_live_...).")
