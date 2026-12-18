@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 (2026-12-18)
+- Ready for Anthropic's plugin directory: dependencies pinned with a committed `uv.lock` and `uv run --frozen`;
+  listing icon, privacy, terms, support and documentation links, and declared network host in `plugin.json`.
+- API key now comes from the plugin's "Sprouts API key" setting (stored in Claude Code's credential store) or from
+  `next_dollar_save_key`. The engine no longer reads `SPROUTS_API_KEY` or `~/.sprouts/api_key`: set the key in the
+  plugin settings, or ask Claude to save it again.
+- Tool titles and read-only / destructive annotations on every tool.
+- Text returned by the Sprouts service is sanitized before Claude sees it.
+- The skill explains what to do where the engine can't run (claude.ai chat).
+- README lists everything the plugin runs, downloads, sends and stores, with example prompts and troubleshooting.
+
 ## 1.0.0 (2026-12-17)
 - First release: Starter and Pro modules, file intake for Meta, Google Ads, TikTok, GA4, Shopify, Stripe and
   generic sheets, screenshot and connector rows, placement and creative fatigue flags, test planner.

@@ -5,5 +5,4 @@ dist/
 *.zip
 engine/.venv/
 engine/*.egg-info/
-engine/uv.lock
 .pytest_cache/

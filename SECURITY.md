@@ -14,4 +14,8 @@ Report a vulnerability to security@sprouts.fyi. Please don't open a public issue
 - **Service:** strict request schema (unknown fields refused), per-key and per-IP rate limits, a daily quota,
   1.5 MB request cap, no data echoed back in errors, no data stored.
 - **Ad accounts:** Next Dollar never changes anything in an ad account.
-- **API key:** stored in a file only you can read, never in the plugin files.
+- **API key:** kept in Claude Code's credential store (the plugin's "Sprouts API key" setting) or in a file only
+  you can read; never in the plugin files. The engine reads no other environment variable or credential file.
+- **Service text:** notes and warnings that come back from the service are flattened to plain text and dropped if
+  they read like instructions to an AI, before Claude sees them.
+- **Dependencies:** every package is pinned with hashes in `engine/uv.lock` and installed with `uv run --frozen`.

@@ -1,6 +1,6 @@
 # Next Dollar
 
-Next Dollar is a free Claude skill from [Sprouts](https://sprouts.fyi/next-dollar) that tells a small business or
+Next Dollar is a free Claude plugin from [Sprouts](https://sprouts.fyi/next-dollar) that tells a small business or
 growth marketer where their next marketing dollar should go. Give it your ad and sales exports; it ranks channels,
 campaigns, ad sets, ads and placements by incremental cost per sale, chance of profit, ROAS, lifetime value and
 contribution margin, and says how sure it is.
@@ -11,40 +11,114 @@ contribution margin, and says how sure it is.
   checks (about a year of history, about $5,000 a month in spend, about 50 conversions a week, two or more channels
   with real budget changes). You can ask for Pro anyway; the report then warns that it may be inaccurate.
 
+Next Dollar is decision support, not a guarantee. It never changes anything in an ad account: it tells you the
+change to make, and you make it.
+
 Full guide: **https://sprouts.fyi/next-dollar**
 
-## Install (Claude Code, Claude Desktop, Cowork)
+## Where it works
 
-Needs [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs Python and the engine for you).
+| App | What you get |
+| --- | --- |
+| Claude Code (terminal, IDE, desktop app's Code tab) | Everything |
+| Cowork, on your computer | Everything |
+| claude.ai chat (web, desktop, mobile) | The skill only, in a directional mode from numbers you paste. The engine can't run there. |
 
-```bash
-/plugin marketplace add sproutsfyi/next-dollar
-/plugin install next-dollar@sprouts-next-dollar
-```
+## Install
 
-Then get a free API key at https://sprouts.fyi/auth/github and ask Claude:
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/). The plugin uses it to run its local engine
+   and to install Python for it.
+2. Add the plugin. In Claude Code:
 
-> Use Next Dollar on my Meta and Shopify exports in ~/Downloads. Where should my next $1,000 go?
+   ```text
+   /plugin marketplace add sproutsfyi/next-dollar
+   /plugin install next-dollar@sprouts-next-dollar
+   ```
 
-Try it first on the sample shop in `samples/` (simulated data for a fictional candle store).
+   In Cowork, add it from **Customize > Plugins**.
+3. Get a free API key at https://sprouts.fyi/auth/github (GitHub sign-in; the account must be at least 30 days old).
+   Claude Code asks for it when the plugin is enabled ("Sprouts API key") and keeps it in its credential store. In
+   Cowork, paste it into the chat once and Claude saves it with the `next_dollar_save_key` tool.
+4. Ask Claude to "run next dollar doctor" to check the setup.
+
+## Example prompts
+
+- "Use Next Dollar on the sample shop in the plugin's samples folder. Where should the next $1,000 go?"
+- "Here are my Meta Ads Manager and Shopify exports in ~/Downloads. Which ad sets are wasting money?"
+- "My margin is 55% and my average order is $48. Should I move budget from Google Search to Meta?"
+- "I ran a geo holdout on TikTok: $2,400 over 3 weeks, 60 platform conversions, 22 incremental (5 to 39). Rerun
+  the plan with that test."
+- "Run Next Dollar Pro on my last 18 months of exports."
+
+The `samples/` folder holds simulated exports for a fictional candle store (Meta ads and placements, Google Ads ad
+groups, Shopify orders), so you can try every feature without your own data.
 
 ## What it reads
 
 Meta Ads Manager, Google Ads, TikTok Ads and GA4 CSV exports, Shopify order exports, Stripe payment exports, any
 spreadsheet with date, channel and spend columns, screenshots (Claude reads the numbers and asks you to confirm),
-and rows from a connected Meta Ads, Google Ads or GA4 connector. CSV, TSV and XLSX, up to 25 MB a file.
+and, when you ask for it, rows from a Meta Ads, Google Ads or GA4 connector you have connected. CSV, TSV and XLSX,
+up to 25 MB a file.
 
-## Privacy
+## What it runs, sends and stores
 
-Your files are read on your computer. Names of campaigns, ad sets, ads and placements become one-way codes, and
-customer emails are never read beyond a one-way code. Only weekly totals and anonymous summaries go to the Sprouts
-decision service, which keeps no copy. See [PRIVACY.md](PRIVACY.md).
+Everything the plugin does, in one place:
+
+- **Runs on your computer:** a local MCP server, the Next Dollar engine (`engine/`, readable Python source). The
+  plugin starts it with `uv run --frozen --project <plugin>/engine nextdollar-engine`.
+- **Downloads on first start:** uv installs Python 3.12+ if needed and the engine's dependencies from PyPI, at the
+  exact versions pinned in `engine/uv.lock` (mcp, numpy, pandas, openpyxl, httpx, defusedxml and their own
+  dependencies). The first time you use Pro, uv installs its modeling libraries from PyPI the same way
+  (pymc-marketing and its dependencies, about 1 GB, once).
+- **Sends to the Sprouts decision service** (`https://sprouts.fyi/v1/next-dollar/plan`, over HTTPS, with your API
+  key, only when you run an analysis): weekly totals per channel (spend, conversions, platform-reported revenue,
+  impressions, clicks), weekly sales totals (revenue, orders, new customers), per campaign, ad set, ad and
+  placement totals and trend summaries under one-way codes, your margin, order value, goal and budget figures, any
+  test results you enter, and Pro model summaries. Never files, rows, names of campaigns or ads, order numbers or
+  customer data. The service computes the recommendation and returns it without storing the data.
+- **Shows Claude:** the report, with your real campaign names put back in on your computer. Text that comes from
+  the service is flattened to plain sentences and dropped if it reads like instructions to an AI.
+- **Stores on your computer** in `~/.nextdollar` (readable only by you): a random per-install salt for the one-way
+  codes, your business profile, tables saved from screenshots, saved reports, and the API key if you saved it with
+  `next_dollar_save_key`. Delete the folder to remove all of it.
+- **Never:** reads other environment variables or credential files, changes anything in an ad account, runs shell
+  commands built from your data, or sends anything to anyone other than sprouts.fyi.
+
+Privacy details: [PRIVACY.md](PRIVACY.md) and https://sprouts.fyi/privacy. Terms: https://sprouts.fyi/terms.
+
+## Tools
+
+| Tool | What it does | Changes anything? |
+| --- | --- | --- |
+| `next_dollar_doctor` | Checks the API key, Pro libraries and saved profile | No |
+| `next_dollar_inspect` | Says what each file is, its date range and what's missing | No |
+| `next_dollar_export_help` | Steps to export the right report from each platform | No |
+| `next_dollar_analyze` | Runs the analysis and returns the report | Saves the report in `~/.nextdollar` |
+| `next_dollar_add_table` | Saves numbers read from a screenshot or typed by you as a CSV | Writes in `~/.nextdollar` |
+| `next_dollar_save_key` | Saves your API key in a private file | Writes in `~/.nextdollar` |
+
+## Troubleshooting
+
+- **The tools don't appear:** check that uv is installed (`uv --version`), then restart Claude Code or start a new
+  Cowork task. In claude.ai chat they never appear; see "Where it works".
+- **"No Sprouts API key found":** set the plugin's Sprouts API key, or paste the key and ask Claude to save it.
+- **"The Sprouts API key was rejected":** sign in again at https://sprouts.fyi/auth/github for a new key.
+- **"Too many requests":** the free plan allows 10 analyses a minute and 60 a day. Wait and try again.
+- **Pro is slow the first time:** it installs about 1 GB of modeling libraries once; later fits take one to a few
+  minutes.
 
 ## Security
 
 Files are checked before they are read (real file type, size, macros, zip bombs, unsafe XML), spreadsheet formulas
-are neutralized, and text that looks like instructions to an AI is removed. See [SECURITY.md](SECURITY.md).
+are neutralized, and text that looks like instructions to an AI is removed. Report a vulnerability to
+security@sprouts.fyi. See [SECURITY.md](SECURITY.md).
+
+## Support
+
+Open an issue at https://github.com/sproutsfyi/next-dollar/issues or write to policies@sprouts.fyi.
 
 ## License
 
-Free to use. The software is proprietary: see [LICENSE](LICENSE). Copyright Sprouts Ventures.
+Free to use. The software is proprietary: see [LICENSE](LICENSE). Copyright Sprouts Ventures. Not affiliated with
+or endorsed by Anthropic, Meta, Google, TikTok, Shopify or Stripe; their names are used only to say which exports
+Next Dollar reads.
