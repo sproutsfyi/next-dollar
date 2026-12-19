@@ -113,6 +113,28 @@ Files are checked before they are read (real file type, size, macros, zip bombs,
 are neutralized, and text that looks like instructions to an AI is removed. Report a vulnerability to
 security@sprouts.fyi. See [SECURITY.md](SECURITY.md).
 
+## FAQ
+
+**What is Next Dollar?** A free Claude plugin for ad budget allocation. It reads your ad and sales exports and
+tells you which channels, campaigns, ad sets, ads and placements should get your next marketing dollar, and which to
+cut.
+
+**Is it a marketing mix model (MMM)?** Starter uses break-even and incrementality-adjusted math that works at any
+budget. Pro adds a Bayesian marketing mix model, fitted on your computer, once your data passes its checks.
+
+**Which ad platforms does it read?** Meta Ads (Facebook and Instagram), Google Ads, TikTok Ads and GA4, plus
+Shopify and Stripe sales exports. CSV and Excel files, screenshots, or rows from an ad account you have connected.
+
+**Does my data leave my computer?** Your files stay on your computer. Only weekly and per-campaign totals go to the
+Sprouts decision service, and only when you run an analysis. See [What it runs, sends and stores](#what-it-runs-sends-and-stores).
+
+**Can it change my ad accounts?** No. It is read-only. It tells you the change to make, and you make it.
+
+**Does it cost anything?** No. It needs a free Sprouts API key, which you get by signing in with GitHub.
+
+**Where does it run?** Claude Code and Cowork on your computer. In claude.ai chat, only the skill runs, in a
+directional mode from numbers you paste.
+
 ## Support
 
 Open an issue at https://github.com/sproutsfyi/next-dollar/issues or write to policies@sprouts.fyi.

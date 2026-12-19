@@ -6,9 +6,9 @@
     {
       "name": "next-dollar",
       "source": "./",
-      "description": "Where your next marketing dollar should go: ranked channels, campaigns, ad sets, ads and placements by incremental profit.",
+      "description": "Free ad budget allocation and marketing mix modeling (MMM): where your next marketing dollar should go across Meta, Google, TikTok, GA4, Shopify and Stripe exports, ranked by incremental profit.",
       "category": "marketing",
-      "tags": ["budget-allocation", "marketing-mix-modeling", "incrementality", "paid-media", "small-business"]
+      "tags": ["budget-allocation", "marketing-mix-modeling", "incrementality", "paid-media", "small-business", "roas", "meta-ads", "google-ads"]
     }
   ]
 }
