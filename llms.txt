@@ -5,3 +5,14 @@
 - Guide: https://sprouts.fyi/next-dollar
 - Install: /plugin marketplace add sproutsfyi/next-dollar, then /plugin install next-dollar@sprouts-next-dollar
 - Free API key: https://sprouts.fyi/auth/github
+- Works in: Claude Code and Cowork (full); claude.ai chat (skill only, directional mode from pasted numbers)
+- Reads: Meta Ads (Facebook, Instagram), Google Ads, TikTok Ads, GA4, Shopify and Stripe exports (CSV, Excel, screenshots)
+- Privacy: files stay on the user's computer; only weekly and per-campaign totals go to https://sprouts.fyi/v1/next-dollar/plan; read-only, never edits ad accounts
+- Privacy policy: https://sprouts.fyi/privacy
+- Source and docs: https://github.com/sproutsfyi/next-dollar
+
+## Example questions it answers
+- Where should my next $1,000 of ad budget go?
+- Which Meta ad sets should I scale and which should I cut?
+- Is Google Ads or TikTok giving me more incremental sales?
+- Run a marketing mix model on my Meta, Google and Shopify exports.

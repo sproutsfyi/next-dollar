@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (2026-12-19)
+- Listing copy: plugin and skill descriptions now name ad budget allocation, marketing mix modeling (MMM), paid
+  media and the platforms Next Dollar reads, so people searching for those find it. More keywords, a README FAQ and
+  a fuller `llms.txt`. No engine changes.
+
 ## 1.1.1 (2026-12-18)
 - The engine always runs on uv's own managed Python (`--python-preference only-managed`). On Apple-chip Macs with an
   Intel Python on the PATH, uv could pick that Python and install Intel-only numpy, so the first start failed.

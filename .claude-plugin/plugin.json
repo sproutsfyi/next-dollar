@@ -1,8 +1,8 @@
 {
   "name": "next-dollar",
-  "displayName": "Next Dollar",
-  "version": "1.1.1",
-  "description": "Tells small businesses and growth marketers where their next marketing dollar should go. Reads Meta Ads, Google Ads, TikTok, GA4, Shopify and Stripe exports on your computer and ranks channels, campaigns, ad sets, ads and placements by incremental CPA, chance of profit, ROAS, LTV and contribution margin, with a Pro Bayesian model when your data qualifies.",
+  "displayName": "Next Dollar: Ad Budget Allocation",
+  "version": "1.1.2",
+  "description": "Free ad budget allocation and marketing mix modeling (MMM) for small businesses and growth marketers. Tells you where to spend your next marketing dollar: which channels, campaigns, ad sets, ads and placements to scale, cut or test. Reads Meta Ads (Facebook, Instagram), Google Ads, TikTok Ads, GA4, Shopify and Stripe exports on your computer, read-only, and ranks paid media by incremental CPA, ROAS, CAC, LTV, contribution margin and chance of profit, with a Bayesian MMM when your data qualifies.",
   "author": { "name": "Sprouts Ventures", "email": "policies@sprouts.fyi", "url": "https://sprouts.fyi" },
   "homepage": "https://sprouts.fyi/next-dollar",
   "repository": "https://github.com/sproutsfyi/next-dollar",
@@ -12,7 +12,7 @@
   "supportUrl": "https://github.com/sproutsfyi/next-dollar/issues",
   "privacyPolicyUrl": "https://sprouts.fyi/privacy",
   "termsOfServiceUrl": "https://sprouts.fyi/terms",
-  "keywords": ["marketing budget allocation", "marketing mix model", "incrementality", "ROAS", "CAC", "LTV", "contribution margin", "Meta ads", "Google Ads", "small business"],
+  "keywords": ["ad budget allocation", "marketing budget", "marketing mix modeling", "MMM", "incrementality", "ROAS", "CAC", "LTV", "contribution margin", "paid media", "Meta ads", "Facebook ads", "Google Ads", "TikTok ads", "GA4", "Shopify", "Stripe", "small business", "growth marketing"],
   "network": { "hosts": ["sprouts.fyi"] },
   "userConfig": {
     "sprouts_api_key": {
