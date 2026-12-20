@@ -66,7 +66,7 @@ Everything the plugin does, in one place:
 
 - **Runs on your computer:** a local MCP server, the Next Dollar engine (`engine/`, readable Python source). The
   plugin starts it with `uv run --frozen --python-preference only-managed --project <plugin>/engine nextdollar-engine`.
-- **Downloads on first start:** uv installs its own copy of Python (3.12 or later), whatever Python is already on the computer, and the engine's dependencies from PyPI, at the
+- **Downloads on first start:** uv installs its own copy of Python (3.12 to 3.14), whatever Python is already on the computer, and the engine's dependencies from PyPI, at the
   exact versions pinned in `engine/uv.lock` (mcp, numpy, pandas, openpyxl, httpx, defusedxml and their own
   dependencies). The first time you use Pro, uv installs its modeling libraries from PyPI the same way
   (pymc-marketing and its dependencies, about 1 GB, once).
