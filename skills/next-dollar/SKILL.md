@@ -3,7 +3,7 @@ name: next-dollar
 description: Ad budget allocation and marketing mix modeling (MMM) for small businesses and growth marketers. Tells you where your next marketing dollar should go for the most profit or growth. Reads Meta Ads (Facebook, Instagram), Google Ads, TikTok, GA4, Shopify and Stripe exports (or screenshots, or rows from connected ad accounts), then ranks channels, campaigns, ad sets, ads and placements by incremental CPA, chance of profit, ROAS, LTV and contribution margin, flags creative fatigue and weak placements, and plans cheap tests. Use when someone asks where to spend, how to split or reallocate an ad budget, which campaigns or ad sets to scale or cut, whether a channel is worth it, or for marketing mix modeling, incrementality or "Next Dollar Pro". Runs through the Next Dollar plugin in Claude Code and Cowork.
 license: Proprietary. See LICENSE.
 metadata:
-  version: "1.1.2"
+  version: "1.1.3"
   author: Sprouts Ventures (sprouts.fyi)
   homepage: https://sprouts.fyi/next-dollar
 ---

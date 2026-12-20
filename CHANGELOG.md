@@ -1,11 +1,13 @@
 # Changelog
 
+## 1.1.3 (2026-12-20)
+- Pro installs again: the engine now uses Python 3.12 to 3.14. On Python 3.15 one of Pro's libraries (h5py) has no
+  ready-made package yet, so Pro stopped with "could not be fitted".
+
 ## 1.1.2 (2026-12-19)
 - Listing copy: plugin and skill descriptions now name ad budget allocation, marketing mix modeling (MMM), paid
   media and the platforms Next Dollar reads, so people searching for those find it. More keywords, a README FAQ and
-  a fuller `llms.txt`.
-- Pro installs again: the engine now uses Python 3.12 to 3.14. On Python 3.15 one of Pro's libraries (h5py) has no
-  ready-made package yet, so Pro stopped with "could not be fitted".
+  a fuller `llms.txt`. No engine changes.
 
 ## 1.1.1 (2026-12-18)
 - The engine always runs on uv's own managed Python (`--python-preference only-managed`). On Apple-chip Macs with an
