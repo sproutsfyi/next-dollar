@@ -2,7 +2,7 @@
 name = "nextdollar-engine"
 version = "1.1.2"
 description = "Next Dollar local engine: reads ad and sales exports safely on your computer, builds anonymous aggregates, fits the Pro model locally, and asks the Sprouts decision service where the next marketing dollar should go."
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.15"
 license = { text = "Proprietary" }
 authors = [{ name = "Sprouts Ventures" }]
 dependencies = [
