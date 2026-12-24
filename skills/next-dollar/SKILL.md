@@ -4,7 +4,7 @@ description: Ad budget allocation and marketing mix modeling (MMM) for small bus
 license: Proprietary. See LICENSE.
 metadata:
   version: "1.1.3"
-  author: Sprouts Ventures (sprouts.fyi)
+  author: Sprouts (sprouts.fyi)
   homepage: https://sprouts.fyi/next-dollar
 ---
 

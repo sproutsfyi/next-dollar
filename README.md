@@ -1,9 +1,16 @@
-# Next Dollar
+# Next Dollar: ad budget allocation for Claude
+
+[![Tests](https://github.com/sproutsfyi/next-dollar/actions/workflows/tests.yml/badge.svg)](https://github.com/sproutsfyi/next-dollar/actions/workflows/tests.yml)
+[![Latest release](https://img.shields.io/github/v/release/sproutsfyi/next-dollar)](https://github.com/sproutsfyi/next-dollar/releases/latest)
 
 Next Dollar is a free Claude plugin from [Sprouts](https://sprouts.fyi/next-dollar) that tells a small business or
 growth marketer where their next marketing dollar should go. Give it your ad and sales exports; it ranks channels,
 campaigns, ad sets, ads and placements by incremental cost per sale, chance of profit, ROAS, lifetime value and
 contribution margin, and says how sure it is.
+
+![Next Dollar report for a fictional candle shop spending about USD 4,480 a month: USD 586 of the next USD 1,000 goes to the Meta ad set Broad 25-54 and USD 414 to the Google Search ad group Soy candles](docs/images/next-dollar-budget-split.png)
+
+*Real output on the simulated exports in `samples/`. The shop is fictional.*
 
 - **Starter** works from a few weeks of exports at any budget: break-even math, incrementality-adjusted results,
   ad set and placement drill-down, creative fatigue flags, budget concentration and a cheap test plan.
@@ -135,12 +142,20 @@ Sprouts decision service, and only when you run an analysis. See [What it runs, 
 **Where does it run?** Claude Code and Cowork on your computer. In claude.ai chat, only the skill runs, in a
 directional mode from numbers you paste.
 
+## More free skills from Sprouts
+
+- [Unslop: Growth Marketing](https://github.com/sproutsfyi/unslop-growth-marketing): finds and fixes AI slop in ads, landing pages, email, push, dashboards and decks. No key.
+- [ClipLens](https://github.com/sproutsfyi/cliplens): turns YouTube, TikTok and Instagram links into checked transcripts, exact quotes and growth insights. No key.
+- [Creative Fatigue Decay Forecaster](https://github.com/sproutsfyi/creative-fatigue-decay-forecaster): shows which Meta ads are wearing out, why, and how many days each has left.
+- [Competitor Ad Copy Gap Analysis](https://github.com/sproutsfyi/competitor-ad-copy-gap-analysis): finds the hooks and objections competitors use on Meta and TikTok that you don't.
+
 ## Support
 
 Open an issue at https://github.com/sproutsfyi/next-dollar/issues or write to policies@sprouts.fyi.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for what to include. If Next Dollar helped you move budget with more confidence, a star helps other small businesses find it.
 
 ## License
 
-Free to use. The software is proprietary: see [LICENSE](LICENSE). Copyright Sprouts Ventures. Not affiliated with
+Free to use. The software is proprietary: see [LICENSE](LICENSE). Copyright Sprouts Media. Not affiliated with
 or endorsed by Anthropic, Meta, Google, TikTok, Shopify or Stripe; their names are used only to say which exports
 Next Dollar reads.

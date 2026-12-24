@@ -1,0 +1,15 @@
+name: Request an export format or feature
+description: "An ad platform, store or report Next Dollar should read"
+labels: [enhancement]
+body:
+  - type: textarea
+    id: q1
+    attributes:
+      label: "Platform and report name"
+    validations:
+      required: true
+  - type: textarea
+    id: q2
+    attributes:
+      label: "Column headers in the export"
+      description: "Headers only. Do not post real account data."
