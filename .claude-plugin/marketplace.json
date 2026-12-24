@@ -1,7 +1,7 @@
 {
   "name": "sprouts-next-dollar",
-  "description": "Claude skills for growth marketing teams by Sprouts Ventures (sprouts.fyi).",
-  "owner": { "name": "Sprouts Ventures", "url": "https://sprouts.fyi" },
+  "description": "Claude skills for growth marketing teams by Sprouts (sprouts.fyi).",
+  "owner": { "name": "Sprouts", "url": "https://sprouts.fyi" },
   "plugins": [
     {
       "name": "next-dollar",

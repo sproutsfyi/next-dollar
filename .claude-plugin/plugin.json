@@ -3,7 +3,7 @@
   "displayName": "Next Dollar: Ad Budget Allocation",
   "version": "1.1.3",
   "description": "Free ad budget allocation and marketing mix modeling (MMM) for small businesses and growth marketers. Tells you where to spend your next marketing dollar: which channels, campaigns, ad sets, ads and placements to scale, cut or test. Reads Meta Ads (Facebook, Instagram), Google Ads, TikTok Ads, GA4, Shopify and Stripe exports on your computer, read-only, and ranks paid media by incremental CPA, ROAS, CAC, LTV, contribution margin and chance of profit, with a Bayesian MMM when your data qualifies.",
-  "author": { "name": "Sprouts Ventures", "email": "policies@sprouts.fyi", "url": "https://sprouts.fyi" },
+  "author": { "name": "Sprouts", "email": "policies@sprouts.fyi", "url": "https://sprouts.fyi" },
   "homepage": "https://sprouts.fyi/next-dollar",
   "repository": "https://github.com/sproutsfyi/next-dollar",
   "license": "LicenseRef-Proprietary",

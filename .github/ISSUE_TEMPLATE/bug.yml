@@ -1,0 +1,27 @@
+name: Something is wrong
+description: "Next Dollar gave a wrong result, an error, or did not start"
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Remove client names, API keys and private data before you post.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Smallest input that shows it
+      description: A few lines of made-up copy or sample rows is ideal.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you run it?
+      options: [Claude Code, Claude Desktop or Cowork, claude.ai, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and operating system
